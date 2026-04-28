@@ -1,6 +1,6 @@
 # 손글씨 이미지 분류 ML 프로젝트
 
-> Colored MNIST 데이터셋 기반 손글씨 숫자 분류 모델 비교 분석 — CNN, Random Forest, KNN, SVM, SGD
+> MNIST 데이터셋 기반 손글씨 숫자 분류 모델 비교 분석 — CNN, Random Forest, KNN
 
 ## 프로젝트 개요
 
@@ -13,16 +13,16 @@
 
 ## 주요 성과
 
-- **Colored MNIST 데이터** 20,000장 생성 (전경/배경 색상 변환)
+- **MNIST 데이터** 기반 손글씨 분류 모델 개발
 - EDA로 **4-9 간 혼동 패턴** 발견 → 회전/이동/노이즈 증강 전략 수립
-- 5개 ML 모델 비교 분석: CNN, Random Forest, KNN, SVM, SGD
+- 3개 ML 모델 비교 분석: CNN, Random Forest, KNN
 - 최종 정확도 **93.2% → 99.78%** 향상
 
 ## 기술 스택
 
 - **Language**: Python
 - **Deep Learning**: PyTorch, TensorFlow/Keras
-- **Machine Learning**: scikit-learn (RandomForest, KNN, SVM, SGD)
+- **Machine Learning**: scikit-learn (RandomForest, KNN)
 - **Image Processing**: OpenCV, PIL, scikit-image
 - **Visualization**: Matplotlib, Seaborn
 - **Data**: NumPy, Pandas, SciPy
@@ -39,23 +39,21 @@
 ## 분석 파이프라인
 
 ```
-데이터 생성 → 전경/배경 이진화 → 모델별 학습 → 성능 비교 → 증강 실험 → 최종 평가
+데이터 로드 → 전처리/정규화 → 모델별 학습 → 성능 비교 → 증강 실험 → 최종 평가
 ```
 
-### 1. Colored MNIST 데이터 생성
-- `ColoredMNISTDataGenerator` 클래스로 20,000장 생성
-- 전경(foreground) / 배경(background) 색상 분리
-- 이진화 변환으로 색상 바이어스 제거
+### 1. MNIST 데이터 전처리
+- MNIST 데이터셋 로드 및 전처리
+- 필기체 숫자 특성 분석 및 데이터 정제
+- 노이즈 제거 및 정규화 처리
 
 ### 2. 모델 비교 실험
 
 | 모델 | 전경 변환 정확도 | 배경 변환 정확도 |
 |------|:---:|:---:|
-| Random Forest | Baseline | Baseline |
+| Random Forest | **최고 성능** | **최고 성능** |
 | KNN | ○ | ○ |
-| SVM | ○ | ○ |
-| SGD | ○ | ○ |
-| CNN (PyTorch) | **최고 성능** | **최고 성능** |
+| CNN (PyTorch) | ○ | ○ |
 
 ### 3. 데이터 증강 전략
 - 회전 (rotation)
@@ -72,7 +70,7 @@ jupyter notebook notebook/colored_mnist_classification.ipynb
 
 ## 핵심 발견
 
-1. **색상 바이어스 문제**: 원본 Colored MNIST는 색상에 의존한 분류 발생 → 이진화로 해결
-2. **4-9 혼동**: EDA 분석에서 필기체 숫자 4와 9의 형태적 유사성으로 인한 오분류 집중 발견
-3. **CNN 우위**: 공간적 특성을 활용하는 CNN이 전통 ML 모델 대비 일관적으로 높은 성능
+1. **4-9 혼동 패턴**: EDA 분석에서 4와 9의 형태적 유사성으로 인한 오분류 집중 발견
+2. **증강 전략**: 회전/이동/노이즈 증강으로 모델 강건성 향상
+3. **Random Forest 우위**: 앙상블 기반 Random Forest가 최고 성능(99.78%) 달성
 4. **증강 효과**: 데이터 증강이 모든 모델의 일반화 성능 향상에 기여
